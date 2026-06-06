@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Login | WebRTC Auth App</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-inner">
+      <div class="brand">WebRTC Auth App <small>Engineering Mini-Project</small></div>
+      <div class="nav-actions">
+        <a class="btn" href="/register.html">Register</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid two">
+      <div class="card">
+        <h1>Login</h1>
+        <p class="p">Sign in to access the protected Home page and start WebRTC calls.</p>
+
+        <div id="alert" class="alert" style="display:none;"></div>
+
+        <form id="loginForm" novalidate>
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="current-password" required />
+          </div>
+
+          <div class="inline">
+            <button class="btn primary" type="submit">Login</button>
+            <a class="btn" href="/register.html">Create Account</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Security</h2>
+        <div class="p">
+          <ul>
+            <li>JWT token authentication</li>
+            <li>bcrypt password hashing</li>
+            <li>Protected routes</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>
+

@@ -1,0 +1,70 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Register | WebRTC Auth App</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-inner">
+      <div class="brand">WebRTC Auth App <small>Engineering Mini-Project</small></div>
+      <div class="nav-actions">
+        <a class="btn" href="/login.html">Login</a>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid two">
+      <div class="card">
+        <h1>Registration</h1>
+        <p class="p">Create your account. Passwords are stored securely using <b>bcrypt</b>.</p>
+
+        <div id="alert" class="alert" style="display:none;"></div>
+
+        <form id="registerForm" novalidate>
+          <div class="field">
+            <label for="name">User Name</label>
+            <input id="name" name="name" type="text" autocomplete="name" required minlength="2" />
+          </div>
+
+          <div class="field">
+            <label for="email">Email</label>
+            <input id="email" name="email" type="email" autocomplete="email" required />
+          </div>
+
+          <div class="field">
+            <label for="password">Password</label>
+            <input id="password" name="password" type="password" autocomplete="new-password" required minlength="6" />
+          </div>
+
+          <div class="field">
+            <label for="confirmPassword">Confirm Password</label>
+            <input id="confirmPassword" name="confirmPassword" type="password" autocomplete="new-password" required minlength="6" />
+          </div>
+
+          <div class="inline">
+            <button class="btn primary" type="submit">Register</button>
+            <a class="btn" href="/login.html">Back to Login</a>
+          </div>
+        </form>
+      </div>
+
+      <div class="card">
+        <h2>Form Validation</h2>
+        <ul class="p">
+          <li>Name: at least 2 characters</li>
+          <li>Email: valid email format</li>
+          <li>Password: at least 6 characters</li>
+          <li>Confirm Password: must match Password</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/auth.js"></script>
+</body>
+</html>
+

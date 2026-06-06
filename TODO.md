@@ -1,0 +1,15 @@
+- [ ] Create project folder structure
+- [ ] Add backend package.json and server entry
+- [ ] Implement MongoDB user model (bcrypt + schema)
+- [ ] Implement auth controller (register/login) + validation
+- [ ] Implement JWT middleware (protected routes)
+- [ ] Implement Socket.IO signaling + WebRTC signaling events
+- [ ] Implement backend routes (auth + home + health)
+- [ ] Add frontend pages: register/login/home
+- [ ] Add frontend JS for API calls, JWT storage, and WebRTC video calling
+- [ ] Add frontend CSS for responsive UI
+- [ ] Add .env example + real usage notes
+- [ ] Add README.md with documentation + procedures
+- [ ] Add database design + system architecture diagram (text)
+- [ ] Verify runnable setup steps (npm start + open browser)
+

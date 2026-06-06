@@ -1,0 +1,81 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Home | WebRTC Auth App</title>
+  <link rel="stylesheet" href="/static/css/styles.css" />
+</head>
+<body>
+  <div class="navbar">
+    <div class="nav-inner">
+      <div class="brand">WebRTC Auth App <small>Home</small></div>
+      <div class="nav-actions">
+        <div class="select-like">
+          <div>
+            <div class="small">Logged in as</div>
+            <div id="userName" style="font-weight:800;">...</div>
+          </div>
+        </div>
+        <button id="logoutBtn" class="btn danger">Logout</button>
+      </div>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="grid two">
+      <div class="card">
+        <h1>Video Call (WebRTC)</h1>
+        <p class="p">Connect to another authenticated user (one-to-one). Use Socket.IO for signaling.</p>
+
+        <div id="alert" class="alert" style="display:none;"></div>
+
+        <div class="field" style="margin-top: 8px;">
+          <label for="toUserId">Target User ID (MongoDB _id)</label>
+          <input id="toUserId" type="text" placeholder="Enter other user's id" />
+          <div class="small">For academic demo, enter the target user's MongoDB ObjectId.</div>
+        </div>
+
+        <div class="inline" style="margin-top: 8px;">
+          <button id="startBtn" class="btn primary">Start Call</button>
+          <button id="endBtn" class="btn danger">End Call</button>
+        </div>
+
+        <div class="small" style="margin-top: 10px;" id="callStatus">Status: Idle</div>
+
+        <div class="video-row" style="margin-top: 14px;">
+          <div>
+            <div class="small" style="margin-bottom: 8px;">Local Stream</div>
+            <video id="localVideo" autoplay playsinline muted></video>
+          </div>
+          <div>
+            <div class="small" style="margin-bottom: 8px;">Remote Stream</div>
+            <video id="remoteVideo" autoplay playsinline></video>
+          </div>
+        </div>
+      </div>
+
+      <div class="card">
+        <h2>How it works</h2>
+        <div class="p">
+          <ol>
+            <li>Client connects to Socket.IO using JWT.</li>
+            <li>Start Call triggers WebRTC offer to target user.</li>
+            <li>Answer + ICE candidates are exchanged via signaling.</li>
+            <li>End Call closes the peer connection.</li>
+          </ol>
+        </div>
+        <h3 style="margin-top:16px;">Tip</h3>
+        <div class="p">
+          Open <b>two browser tabs</b> (or two browser windows) logged in as different users.
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="/static/js/api.js"></script>
+  <script src="/static/js/webrtc.js"></script>
+  <script src="/static/js/home.js"></script>
+</body>
+</html>
+
